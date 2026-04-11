@@ -8,7 +8,7 @@ const InputField = ({ title, id, type, placeholder, value, onChange, errorMsg, r
                 className="text-[#6C25FF] text-[14px] font-medium absolute top-0 left-2 -translate-y-[60%] bg-[#F7F8F9] ps-1 pr-2"
             >
                 {title}
-                {required && <sup className="required-input">*</sup>}
+                {required && <sup className="text-red-500 text-[16px] relative top-[1%]">*</sup>}
             </label>
 
             <input
