@@ -1,11 +1,14 @@
+import { Outlet } from 'react-router';
 import './App.css'
 
 function App() {
 
   return (
-    <>
-      <h1>PopX assignment</h1>
-    </>
+    <main className='bg-[#FAFAFA] h-screen'>
+      <div className='max-w-100 bg-[#F7F8F9] h-full border-2 border-[#EBEBEB] m-auto'>
+        <Outlet />
+      </div>
+    </main>
   )
 }
 
