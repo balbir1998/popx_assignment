@@ -3,7 +3,7 @@ import CameraImg from "../assets/camera.png";
 
 const UserProfile = () => {
     return (
-        <div>
+        <>
             <h2 className="text-[20px] font-medium px-4 py-6 bg-white shadow">
                 Account Settings
             </h2>
@@ -30,7 +30,7 @@ const UserProfile = () => {
                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel esse, aliquid iure ea possimus blanditiis tempore. Quasi excepturi incidunt deserunt.
                 </p>
             </div>
-        </div>
+        </>
     )
 }
 
