@@ -1,6 +1,28 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import InputField from "./InputField";
+
+const validationConfig = {
+    name: [
+        { required: true, message: "Please enter your name!" }
+    ],
+    phone: [
+        { required: true, message: "Please enter your phone number!" },
+        { length: 10, message: "Phone number length should be 10" }
+    ],
+    email: [
+        { required: true, message: "Please enter your email!" },
+        {
+            pattern: /^\w+(-|\.)?\w+@[a-zA-Z]+\.[a-zA-Z]{2,}$/,
+            message: "Please enter a valid email!"
+        }
+    ],
+    password: [
+        { required: true, message: "Please enter your password!" },
+        { minLength: 6, message: "Password minimum length should be 6!" }
+    ],
+}
+
 
 const Signup = () => {
     const [signUpForm, SetSignUpForm] = useState({
@@ -13,28 +35,7 @@ const Signup = () => {
     const [errors, SetErrors] = useState({});
     const navigate = useNavigate();
 
-    const validateConfig = {
-        name: [
-            { required: true, message: "Please enter your name!" }
-        ],
-        phone: [
-            { required: true, message: "Please enter your phone number!" },
-            { length: 10, message: "Phone number length should be 10" }
-        ],
-        email: [
-            { required: true, message: "Please enter your email!" },
-            {
-                pattern: /^\w+(-|\.)?\w+@[a-zA-Z]+\.[a-zA-Z]{2,}$/,
-                message: "Please enter a valid email!"
-            }
-        ],
-        password: [
-            { required: true, message: "Please enter your password!" },
-            { minLenth: 6, message: "Password minimum length should be 6!" }
-        ],
-    }
-
-    const handleSetLoginForm = useCallback((e) => {
+    const handleInputChange = (e) => {
         const { id, value } = e.target;
 
         if (id === "phone" && !/^\d{0,10}$/.test(value)) {
@@ -49,7 +50,7 @@ const Signup = () => {
         });
 
         SetSignUpForm(prevState => ({ ...prevState, [id]: value }));
-    }, []);
+    };
 
     function handleSubmit(e) {
         e.preventDefault();
@@ -71,7 +72,7 @@ const Signup = () => {
     function validation(formData) {
         const errorsData = {};
         Object.entries(formData).forEach(([key, value]) => {
-            validateConfig[key] && Object.values(validateConfig[key]).some(rule => {
+            validationConfig[key] && Object.values(validationConfig[key]).some(rule => {
                 if (rule.required && !value) {
                     errorsData[key] = rule.message;
                     return true;
@@ -84,7 +85,7 @@ const Signup = () => {
                     errorsData[key] = rule.message;
                     return true;
                 }
-                if (rule.minLenth && value.length < rule.minLenth) {
+                if (rule.minLength && value.length < rule.minLength) {
                     errorsData[key] = rule.message;
                     return true;
                 }
@@ -110,7 +111,7 @@ const Signup = () => {
                     type="text"
                     placeholder="Enter your full name"
                     value={signUpForm.name}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                     errorMsg={errors.name}
                     required={true}
                 />
@@ -121,7 +122,7 @@ const Signup = () => {
                     type="text"
                     placeholder="Enter phone number"
                     value={signUpForm.phone}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                     errorMsg={errors.phone}
                     required={true}
                 />
@@ -132,7 +133,7 @@ const Signup = () => {
                     type="email"
                     placeholder="Enter email address"
                     value={signUpForm.email}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                     errorMsg={errors.email}
                     required={true}
                 />
@@ -144,7 +145,7 @@ const Signup = () => {
                     type="password"
                     placeholder="Enter the password"
                     value={signUpForm.password}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                     errorMsg={errors.password}
                     required={true}
                 />
@@ -156,7 +157,7 @@ const Signup = () => {
                     type="text"
                     placeholder="Enter company name"
                     value={signUpForm.company}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                 />
 
                 <button

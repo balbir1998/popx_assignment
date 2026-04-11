@@ -6,10 +6,10 @@ import InputField from './InputField';
 const Login = () => {
     const [loginForm, SetLoginForm] = useState({ email: "", password: "" });
 
-    const handleSetLoginForm = useCallback((e) => {
+    const handleInputChange = (e) => {
         const { id, value } = e.target;
         SetLoginForm(prevState => ({ ...prevState, [id]: value }));
-    }, []);
+    };
 
     const navigate = useNavigate();
 
@@ -32,7 +32,7 @@ const Login = () => {
                     type="email"
                     placeholder="Enter email address"
                     value={loginForm.email}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                 />
 
                 <InputField
@@ -41,7 +41,7 @@ const Login = () => {
                     type="password"
                     placeholder="Enter password"
                     value={loginForm.password}
-                    onChange={handleSetLoginForm}
+                    onChange={handleInputChange}
                 />
 
                 <button
