@@ -11,7 +11,3 @@
 .btn {
     @apply rounded-md py-3 font-medium text-center transition;
 }
-
-.required-input {
-    @apply text-red-500 text-[16px] relative top-[1%];
-}
