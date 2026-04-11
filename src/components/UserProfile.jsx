@@ -26,7 +26,7 @@ const UserProfile = () => {
                         <p>marry@gmail.com</p>
                     </div>
                 </div>
-                <p>
+                <p className="mt-6">
                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel esse, aliquid iure ea possimus blanditiis tempore. Quasi excepturi incidunt deserunt.
                 </p>
             </div>
